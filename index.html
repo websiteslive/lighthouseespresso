@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== PRIMARY META ===================== -->
+<title>Lighthouse Espresso | Missoula, MT</title>
+<meta name="description" content="Missoula's trusted coffee roaster and cafe. Expertly crafted espresso, organic cold brew, fresh pastries, and wholesale beans serving the Bitterroot Valley.">
+<meta name="keywords" content="coffee shop, espresso, coffee roaster, Missoula, Montana, cold brew, whole bean coffee, cafe, Bitterroot Valley, Lolo, Florence, Hamilton, Stevensville">
+<meta name="author" content="Lighthouse Espresso">
+<meta name="robots" content="index, follow">
+
+<!-- ===================== CANONICAL ===================== -->
+<link rel="canonical" href="https://www.lighthouseespresso.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- ===================== OPEN GRAPH (Facebook, LinkedIn, iMessage) ===================== -->
+<meta property="og:type"         content="website">
+<meta property="og:site_name"    content="Lighthouse Espresso">
+<meta property="og:title"        content="Lighthouse Espresso | Missoula, MT">
+<meta property="og:description"  content="Missoula's trusted coffee roaster and cafe. Expertly crafted espresso, fresh pastries, and wholesale beans.">
+<meta property="og:url"          content="https://www.lighthouseespresso.com/">
+<meta property="og:image"        content="https://www.lighthouseespresso.com/img/og-image.jpg">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"    content="Lighthouse Espresso baristas serving coffee in Missoula, MT">
+<meta property="og:locale"       content="en_US">
+
+<!-- ===================== TWITTER / X CARD ===================== -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@LighthouseEspresso">
+<meta name="twitter:creator"     content="@LighthouseEspresso">
+<meta name="twitter:title"       content="Lighthouse Espresso | Missoula, MT">
+<meta name="twitter:description" content="Missoula's trusted coffee roaster and cafe. Serving the Bitterroot Valley since 1984.">
+<meta name="twitter:image"       content="https://www.lighthouseespresso.com/img/og-image.jpg">
+<meta name="twitter:image:alt"   content="Lighthouse Espresso baristas serving coffee in Missoula, MT">
+
+<!-- ===================== APPLE / IOS ===================== -->
+<meta name="apple-mobile-web-app-capable"           content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"  content="default">
+<meta name="apple-mobile-web-app-title"             content="Lighthouse">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#76263B">
+
+<!-- ===================== GEO / LOCAL SEO ===================== -->
+<meta name="geo.region"    content="US-MT">
+<meta name="geo.placename" content="Missoula, Montana">
+<meta name="geo.position"  content="46.8794726;-114.0243675">
+<meta name="ICBM"          content="46.8794726, -114.0243675">
+
+<!-- ===================== SCHEMA.ORG, LOCAL BUSINESS ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Lighthouse Espresso",
+  "description": "Missoula's beloved coffee shop and cafe serving creative and classic coffee drinks since 2008.",
+  "url": "https://www.lighthouseespresso.com",
+  "telephone": "+1-406-541-8282",
+  "email": "info@lighthouseespresso.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1925 Sherwood St",
+    "addressLocality": "Missoula",
+    "addressRegion": "MT",
+    "postalCode": "59808",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 46.8794726,
+    "longitude": -114.0243675
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "06:00",
+      "closes": "18:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/LighthouseEspresso",
+    "https://www.instagram.com/LighthouseEspresso"
+  ],
+  "image": "https://www.lighthouseespresso.com/img/og-image.jpg",
+  "priceRange": "$",
+  "servesCuisine": "Coffee, Espresso, Pastries",
+  "areaServed": ["Missoula","Lolo","Florence","Hamilton","Stevensville","Bitterroot Valley"]
+}
+</script>
+
+<!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+/* ===================== RESET & BASE ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Open Sans',sans-serif;color:#240307;background:#fff;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+
+/* ===================== VARIABLES ===================== */
+:root{
+  --maroon:#76263B;
+  --maroon-dark:#4A1523;
+  --maroon-light:#cf8899;
+  --copper:#CF6856;
+  --copper-dark:#C44D3D;
+  --charcoal:#2C2C2C;
+  --charcoal-light:#444;
+  --body-dark:#240307;
+  --off-white:#f4f4f4;
+  --white:#fff;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+  --shadow-md:0 6px 24px rgba(0,0,0,.12);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.18);
+  --radius-sm:8px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --max:1200px;
+  --transition:0.28s cubic-bezier(.4,0,.2,1);
+}
+
+/* ===================== UTILITIES ===================== */
+.container{width:88%;max-width:var(--max);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ===================== TYPOGRAPHY ===================== */
+h1,h2,h3,h4,h5,h6{font-family:'Rubik',sans-serif;line-height:1.15;color:var(--maroon)}
+.section-label{font-family:'Open Sans',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:.6rem}
+.section-title{font-family:'Rubik',sans-serif;font-size:clamp(1.8rem,3.5vw,2.75rem);font-weight:700;color:var(--maroon);line-height:1.18}
+.section-title.white{color:#fff}
+
+/* ===================== BUTTONS ===================== */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8em 1.7em;border-radius:var(--radius-sm);font-family:'Rubik',sans-serif;font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;transition:background var(--transition),color var(--transition),transform var(--transition),box-shadow var(--transition);cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--maroon);color:#fff}
+.btn-primary:hover{background:var(--maroon-dark);box-shadow:var(--shadow-md)}
+.btn-secondary{background:var(--charcoal);color:#fff}
+.btn-secondary:hover{background:#000;box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--copper);border:2px solid var(--copper)}
+.btn-outline:hover{background:var(--copper);color:var(--maroon-dark)}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-copper:hover{background:var(--copper-dark);box-shadow:var(--shadow-md)}
+.btn-white{background:#fff;color:var(--maroon)}
+.btn-white:hover{background:var(--off-white);box-shadow:var(--shadow-md)}
+.btn i{font-size:1.1em;flex-shrink:0}
+
+/* ===================== HEADER ===================== */
+.site-header{position:sticky;top:0;z-index:9000;background:#fff;box-shadow:0 3px 25px rgba(0,0,0,.1)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.6rem 0}
+.logo-wrap{flex-shrink:0;display:flex;align-items:center;text-decoration:none}
+.brand-logo{height:72px;width:auto;object-fit:contain}
+nav.main-nav > ul{display:flex;align-items:center;gap:.15rem}
+nav.main-nav a{white-space:nowrap;font-family:'Rubik',sans-serif;font-weight:600;font-size:.9rem;color:var(--maroon-dark);padding:.55rem .75rem;border-radius:var(--radius-sm);transition:color var(--transition),background var(--transition)}
+nav.main-nav a:hover{color:var(--copper);background:rgba(118,38,59,.05)}
+.nav-has-dropdown{position:relative}
+.nav-has-dropdown .dropdown{display:block;position:absolute;top:100%;left:0;background:#fff;min-width:200px;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);padding:.5rem 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity var(--transition),transform var(--transition);z-index:200}
+.nav-has-dropdown:hover .dropdown{opacity:1;pointer-events:all;transform:none}
+.dropdown li a{display:block;padding:.5rem 1.1rem;font-size:.88rem;font-weight:600;color:var(--maroon-dark);border-radius:0;transition:background var(--transition),color var(--transition)}
+.dropdown li a:hover{background:var(--off-white);color:var(--copper)}
+.header-ctas{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;border-radius:var(--radius-sm);transition:background var(--transition)}
+.burger:hover{background:var(--off-white)}
+.burger span{display:block;width:26px;height:3px;background:var(--maroon);border-radius:3px;transition:transform .3s,opacity .3s}
+
+/* ===================== HERO ===================== */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;background:var(--maroon-dark)}
+.hero-bg{position:absolute;inset:0;background:
+  linear-gradient(to bottom,rgba(118,38,59,.72) 0%,rgba(74,21,35,.92) 100%),
+  url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+.hero-content{position:relative;z-index:2;padding:7rem 0 5rem}
+.hero-tag{display:inline-block;background:var(--copper);color:#fff;font-family:'Rubik',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:50px;margin-bottom:1.25rem}
+.hero h1{font-family:'Rubik',sans-serif;font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:800;color:#fff;line-height:1.06;margin-bottom:1rem;max-width:680px}
+.hero h1 em{color:var(--copper);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.82);font-size:1.15rem;max-width:520px;margin-bottom:2rem;line-height:1.65}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2.5rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:1rem}
+.proof-badge{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-md);padding:.65rem 1rem}
+.proof-badge .stars{color:#f9c74f;font-size:.95rem;letter-spacing:.05em}
+.proof-badge strong{color:#fff;font-family:'Rubik',sans-serif;font-size:1.05rem}
+.proof-badge span{color:rgba(255,255,255,.7);font-size:.82rem}
+
+/* Embedded SVG */
+.hero-mountains{position:absolute;bottom:-2px;left:0;right:0;z-index:1;line-height:0;width:100%}
+.hero-mountains img{width:100%;height:auto;object-fit:cover;object-position:bottom;display:block}
+
+/* ===================== QUICK LINKS ===================== */
+.quick-links{padding:5rem 0 3rem}
+.ql-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:var(--max);margin:0 auto;padding-top:2.5rem}
+.ql-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.25rem;padding:3.5rem 2.5rem 2.5rem;border-radius:var(--radius-md);box-shadow:var(--shadow-md);position:relative;margin-top:1.5rem;transition:transform var(--transition),box-shadow var(--transition)}
+.ql-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.ql-card:nth-child(1),.ql-card:nth-child(3){background:#fff}
+.ql-card:nth-child(2){background:url(),linear-gradient(135deg,var(--copper-dark) 0%,var(--maroon-dark) 100%);background-size:60px 60px,cover;color:#fff}
+.ql-icon{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.ql-card:nth-child(1) .ql-icon,.ql-card:nth-child(3) .ql-icon{background:var(--maroon);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.ql-card:nth-child(2) .ql-icon{background:var(--charcoal);border:6px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.ql-icon i{font-size:32px;color:#fff}
+.ql-card h3{font-size:1.8rem;font-weight:800;line-height:1.2}
+.ql-card:nth-child(1) h3,.ql-card:nth-child(3) h3{color:var(--maroon)}
+.ql-card:nth-child(2) h3{color:#fff}
+.ql-card p{font-size:.95rem;color:var(--charcoal-light);line-height:1.6;margin:0}
+.ql-card:nth-child(2) p{color:rgba(255,255,255,.9)}
+.ql-link{font-family:'Rubik',sans-serif;font-size:1.05rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;margin-top:auto}
+.ql-card:nth-child(1) .ql-link,.ql-card:nth-child(3) .ql-link{color:var(--maroon)}
+.ql-card:nth-child(2) .ql-link{color:#fff}
+.ql-link i{font-size:12px;transition:transform var(--transition)}
+.ql-card:hover .ql-link i{transform:translateX(5px)}
+
+/* ===================== SECTIONS SHARED ===================== */
+section{padding:5.5rem 0}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-header p{max-width:580px;margin:.8rem auto 0;color:var(--charcoal-light);font-size:1rem}
+
+/* ===================== SERVICES ===================== */
+.services{background:var(--off-white);position:relative}
+.services::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2376263B' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;position:relative}
+.service-card{background:#fff;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform var(--transition),box-shadow var(--transition);display:flex;flex-direction:column;position:relative}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-card-img{height:195px;overflow:hidden;position:relative}
+.service-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(74,21,35,.8) 0%,transparent 55%)}
+.service-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.service-card:hover .service-card-img img{transform:scale(1.06)}
+.service-card-body{padding:1.4rem 1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.service-icon{width:44px;height:44px;background:var(--maroon);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-top:-2.8rem;margin-bottom:.85rem;position:relative;z-index:1;border:4px solid #fff}
+.service-icon i{color:#fff;font-size:20px}
+.service-card h3{font-size:1.1rem;font-weight:700;color:var(--maroon);margin-bottom:.5rem}
+.service-card p{font-size:.88rem;color:var(--charcoal-light);line-height:1.55;flex:1}
+.service-learn{display:inline-flex;align-items:center;gap:.4rem;font-family:'Rubik',sans-serif;font-size:.85rem;font-weight:700;color:var(--copper);margin-top:.9rem;transition:gap var(--transition)}
+.service-learn:hover{gap:.65rem}
+
+/* ===================== ABOUT / WHO WE ARE ===================== */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-wrap img{border-radius:var(--radius-lg);width:100%;object-fit:cover;aspect-ratio:4/3}
+.about-badge{position:absolute;bottom:-1.5rem;left:2rem;background:var(--maroon);color:#fff;border-radius:var(--radius-md);padding:1rem 1.4rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow-lg)}
+.about-badge .badge-num{font-family:'Rubik',sans-serif;font-size:2.1rem;font-weight:800;line-height:1}
+.about-badge .badge-txt{font-size:.82rem;line-height:1.35;opacity:.9}
+.about-text .section-label{margin-bottom:.4rem}
+.about-text .section-title{margin-bottom:1rem}
+.about-text p{color:var(--charcoal-light);margin-bottom:1rem;font-size:1rem}
+.about-features{display:flex;flex-direction:column;gap:.75rem;margin:1.4rem 0 2rem}
+.about-feat{display:flex;align-items:center;gap:.8rem}
+.feat-icon{width:36px;height:36px;background:rgba(207,104,86,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-icon i{color:var(--copper);font-size:15px}
+.about-feat span{font-weight:600;font-size:.95rem}
+.about-ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* ===================== GUARANTEES ===================== */
+.guarantees{background:var(--maroon);position:relative;overflow:hidden}
+.guarantees::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M150 0 L300 150 L150 300 L0 150 Z' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='2'/%3E%3Ccircle cx='150' cy='150' r='100' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='2'/%3E%3C/svg%3E") center/cover}
+.guarantees .section-title{color:#fff;text-align:center;margin-bottom:.5rem}
+.guarantees .section-label{text-align:center;color:var(--copper);}
+.guarantees .section-header p{color:rgba(255,255,255,.75)}
+.guarantee-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+.guarantee-card{border-radius:var(--radius-md);padding:2.4rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(4px);display:flex;flex-direction:column;gap:1rem;transition:background var(--transition),border-color var(--transition),transform var(--transition)}
+.guarantee-card:first-child{background:linear-gradient(135deg,rgba(207,104,86,.3) 0%,rgba(118,38,59,.4) 100%);border-color:var(--copper)}
+.guarantee-card:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
+.guarantee-card:first-child:hover{background:linear-gradient(135deg,rgba(207,104,86,.45) 0%,rgba(118,38,59,.55) 100%);border-color:#fff}
+.guar-top{display:flex;align-items:center;gap:1rem}
+.guar-ico{width:56px;height:56px;background:var(--copper);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.guar-ico i{color:#fff;font-size:24px}
+.guarantee-card h3{font-size:1.35rem;font-weight:700;color:#fff}
+.guarantee-card p{color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.6}
+
+/* ===================== WHY CHOOSE US ===================== */
+.why{background:var(--off-white)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.why-card{background:#fff;border-radius:var(--radius-md);padding:2rem;box-shadow:var(--shadow-sm);transition:transform var(--transition),box-shadow var(--transition)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.why-ico{width:52px;height:52px;background:rgba(118,38,59,.1);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.why-ico i{color:var(--maroon);font-size:22px}
+.why-card h3{font-size:1.05rem;font-weight:700;color:var(--maroon);margin-bottom:.5rem}
+.why-card p{font-size:.9rem;color:var(--charcoal-light);line-height:1.6}
+
+/* ===================== SPECIALS (COUPON CARDS) ===================== */
+.specials{background:#fff;position:relative}
+.specials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.special-card{
+  background:var(--off-white);
+  border:2px dashed var(--copper);
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  box-shadow: 0 4px 10px -2px rgba(0,0,0,.06);
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+.special-card:hover{
+  transform:translateY(-4px);
+  box-shadow: 0 16px 24px -10px rgba(0,0,0,.18);
+}
+.special-card::before, .special-card::after {
+  content:'';
+  position:absolute;
+  top:130px;
+  width:30px;
+  height:30px;
+  background:#fff;
+  border-radius:50%;
+  z-index:2;
+  transform: translateY(-50%);
+}
+.special-card::before { left:-16px; border-right:2px dashed var(--copper); }
+.special-card::after { right:-16px; border-left:2px dashed var(--copper); }
+.special-top{
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding:0 1.5rem;
+  text-align:center;
+  border-bottom:2px dashed var(--copper);
+  background:rgba(207,104,86,.04);
+  border-radius:10px 10px 0 0;
+}
+.special-amount{font-family:'Rubik',sans-serif;font-size:2.8rem;font-weight:800;color:var(--maroon);line-height:1}
+.special-service{font-family:'Rubik',sans-serif;font-weight:600;color:var(--charcoal);font-size:1rem;margin-top:.5rem}
+.special-body{padding:1.8rem 1.5rem;flex:1;display:flex;flex-direction:column;gap:1rem;border-radius:0 0 10px 10px}
+.special-terms{font-size:.78rem;color:var(--charcoal-light);line-height:1.5}
+.special-expires{font-family:'Rubik',sans-serif;font-size:.85rem;font-weight:700;color:var(--maroon)}
+.special-cta{margin-top:auto}
+
+/* ===================== TESTIMONIALS ===================== */
+.testimonials{background:var(--off-white)}
+.testi-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.testi-rating{display:flex;align-items:center;gap:.75rem;background:#fff;border-radius:var(--radius-md);padding:.8rem 1.2rem;box-shadow:var(--shadow-sm)}
+.testi-rating .stars{color:#f9c74f;font-size:1.1rem}
+.testi-rating strong{font-family:'Rubik',sans-serif;font-size:1.05rem;color:var(--maroon)}
+.testi-rating span{color:var(--charcoal-light);font-size:.85rem}
+.testi-slider{position:relative;overflow:hidden}
+.testi-track{display:flex;gap:1.25rem;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.testi-slide{flex:0 0 calc(33.333% - .85rem);min-width:calc(33.333% - .85rem)}
+.review-card{background:#fff;border-radius:var(--radius-md);padding:1.8rem;box-shadow:var(--shadow-sm);height:100%;display:flex;flex-direction:column;gap:.85rem}
+.review-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.reviewer{display:flex;align-items:center;gap:.75rem}
+.reviewer-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.reviewer-avatar-placeholder{width:46px;height:46px;border-radius:50%;background:var(--maroon);color:#fff;font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reviewer-name{font-family:'Rubik',sans-serif;font-weight:700;color:var(--maroon-dark);font-size:1rem}
+.reviewer-time{font-size:.78rem;color:rgba(0,0,0,.45)}
+.review-stars{color:#d83127;font-size:.9rem}
+.review-source{font-family:'Rubik',sans-serif;font-size:.75rem;font-weight:700;color:var(--maroon);background:rgba(118,38,59,.1);padding:.25rem .6rem;border-radius:20px;white-space:nowrap}
+.review-text{font-size:.92rem;color:var(--charcoal-light);line-height:1.65;flex:1}
+.google-logo{width:28px;height:28px;flex-shrink:0;display:none} /* Hidden, replaced by review-source pill */
+.testi-controls{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:2rem}
+.testi-dots{display:flex;gap:.45rem;align-items:center}
+.testi-dot{width:10px;height:10px;border-radius:50%;background:rgba(118,38,59,.22);border:none;padding:0;cursor:pointer;transition:background .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1),border-radius .35s cubic-bezier(.4,0,.2,1);flex-shrink:0}
+.testi-dot.active{background:var(--maroon);width:28px;border-radius:5px}
+
+/* ===================== SERVICE AREA MAP SECTION ===================== */
+.service-area-section { padding: 6rem 0; background: #fff; overflow: hidden; }
+.sa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.sa-map-wrap { position: relative; border-radius: var(--radius-md); overflow: hidden; height: 500px; box-shadow: var(--shadow-md); background: #e5e3df; }
+#serviceMap { width: 100%; height: 100%; z-index: 1; }
+/* Gradient overlay to match the reddish hue */
+.map-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, rgba(118,38,59,0.3) 0%, rgba(255,255,255,0) 65%); pointer-events: none; z-index: 400; mix-blend-mode: multiply; }
+.sa-content .section-label { color: var(--copper); font-size: 1rem; margin-bottom: 0.5rem; }
+.sa-content .section-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--maroon); margin-bottom: 1.5rem; line-height: 1.15; }
+.sa-content p { color: var(--charcoal-light); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.6; }
+.sa-btn { background: var(--maroon); color: #fff; border-radius: var(--radius-sm); padding: 1.2rem 2.2rem; font-size: 1rem; letter-spacing: 0.05em; display: inline-flex; justify-content: center; align-items: center; width: auto; font-family: 'Rubik', sans-serif; font-weight: 700; text-transform: uppercase; transition: background var(--transition); border: none; }
+.sa-btn:hover { background: var(--maroon-dark); }
+.sa-marker { width: 36px; height: 36px; background: var(--maroon); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 12px rgba(118,38,59,.45); display: flex; align-items: center; justify-content: center; position: relative; }
+.sa-marker i { color: #fff; font-size: 14px; transform: rotate(45deg); margin-top: -2px; margin-left: 1px; }
+.leaflet-tooltip.map-label { background: #fff; border: none; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); font-family: 'Rubik', sans-serif; font-weight: 700; color: var(--charcoal); padding: 5px 12px; margin-top: 15px; font-size: 0.85rem; transition: transform 0.2s; }
+.leaflet-tooltip-bottom:before { display: none; }
+
+/* ===================== CTA BANNER ===================== */
+.cta-banner{background:var(--copper);position:relative;overflow:hidden;padding:4rem 0}
+.cta-banner::before{content:'';position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.06)}
+.cta-banner::after{content:'';position:absolute;left:-60px;top:50%;transform:translateY(-50%);width:280px;height:280px;border-radius:50%;background:rgba(74,21,35,.15)}
+.cta-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.cta-text h2{font-family:'Rubik',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#fff;line-height:1.18;margin-bottom:.5rem}
+.cta-text p{color:rgba(255,255,255,.85);font-size:1rem;max-width:480px}
+.cta-actions{display:flex;gap:.75rem;flex-wrap:wrap;flex-shrink:0}
+
+/* ===================== FOOTER ===================== */
+.footer{background:var(--maroon);padding:4.5rem 0 0}
+.footer-grid{display:grid;grid-template-columns:250px 1fr 1fr 200px;gap:3.5rem;padding-bottom:3.5rem}
+.footer-brand img{height:70px;width:auto;margin-bottom:1rem}
+.footer-brand p{color:rgba(255,255,255,.65);font-size:.88rem;line-height:1.6}
+.footer-col h4{font-family:'Rubik',sans-serif;font-size:1rem;font-weight:700;color:var(--copper);margin-bottom:1.1rem;letter-spacing:.03em}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul a{color:rgba(255,255,255,.7);font-size:.9rem;transition:color var(--transition)}
+.footer-col ul a:hover{color:var(--copper)}
+.footer-contact li{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.85rem;color:rgba(255,255,255,.75);font-size:.9rem}
+.footer-contact i{color:var(--copper);font-size:16px;flex-shrink:0;margin-top:.2rem}
+.footer-contact a{color:rgba(255,255,255,.75);transition:color var(--transition)}
+.footer-contact a:hover{color:var(--copper)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.footer-bottom p{color:rgba(255,255,255,.5);font-size:.82rem}
+
+/* ===================== MOBILE NAV ===================== */
+.mobile-nav{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav-panel{position:absolute;top:0;right:-100%;width:min(340px,90vw);height:100%;background:var(--maroon-dark);color:#fff;overflow-y:auto;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.mobile-nav.open .mobile-nav-panel{right:0}
+.mobile-nav-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.mobile-brand-logo{height:40px;width:auto}
+.mobile-nav-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:background var(--transition), transform var(--transition);margin:0;}
+.mobile-nav-close:hover{background:var(--copper);transform:scale(1.1)}
+.mobile-nav-links{padding:1rem 1.5rem 2rem;display:flex;flex-direction:column}
+.mobile-nav a{display:block;font-family:'Rubik',sans-serif;font-weight:600;color:rgba(255,255,255,.9);padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1rem;transition:color var(--transition), padding-left var(--transition)}
+.mobile-nav a:hover{color:var(--copper);padding-left:8px}
+.mobile-nav-group{margin-bottom:.5rem}
+.mobile-nav-label{display:block;font-family:'Rubik',sans-serif;font-weight:700;color:var(--copper);padding:1.2rem 0 0.2rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.mobile-nav-group a{padding:.6rem 0 .6rem 1rem;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.mobile-nav .mobile-ctas{margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+.mobile-nav .mobile-ctas .btn{justify-content:center;text-align:center}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1100px){
+  nav.main-nav,.header-ctas .btn-secondary{display:none}
+  .burger{display:flex}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .about-img-wrap{display:none}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .ql-grid{grid-template-columns:1fr;gap:3.5rem;padding-left:6%;padding-right:6%}
+  .guarantee-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .specials-grid{grid-template-columns:1fr}
+  .gift-card-grid{grid-template-columns:1fr !important}
+  .testi-slide{flex:0 0 calc(50% - .65rem);min-width:calc(50% - .65rem)}
+  .cta-inner{flex-direction:column;text-align:center}
+  .cta-actions{justify-content:center}
+  .sa-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .sa-map-wrap { height: 400px; }
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{justify-content:center}
+  .why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .testi-slide{flex:0 0 100%;min-width:100%}
+  .footer-bottom{flex-direction:column;text-align:center}
+  section{padding:4rem 0}
+  .hero{min-height:auto}
+  .hero-content{padding:5rem 0 3.5rem}
+  .brand-logo{height:50px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <div class="header-inner">
+
+      <a class="logo-wrap" href="index.html">
+        <img src="favicon.svg" alt="Lighthouse Espresso Logo" class="brand-logo" loading="eager">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">Our Menu ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Espresso Bar</a></li>
+              <li><a href="coming-soon.html">Cold Brew & Drafts</a></li>
+              <li><a href="coming-soon.html">Pour Overs</a></li>
+              <li><a href="coming-soon.html">Fresh Pastries</a></li>
+              <li><a href="coming-soon.html">Artisan Teas</a></li>
+              <li><a href="coming-soon.html">Seasonal Drinks</a></li>
+            </ul>
+          </li>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">Shop Coffee ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Whole Bean Coffee</a></li>
+              <li><a href="coming-soon.html">Merchandise & Apparel</a></li>
+              <li><a href="coming-soon.html">Brewing Equipment</a></li>
+            </ul>
+          </li>
+          <li><a href="coming-soon.html">Wholesale</a></li>
+          <li><a href="coming-soon.html">Locations</a></li>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">About Us ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Our Story</a></li>
+              <li><a href="coming-soon.html">Our Roasting Process</a></li>
+              <li><a href="coming-soon.html">Lighthouse Loyalty</a></li>
+              <li><a href="coming-soon.html">Careers</a></li>
+            </ul>
+          </li>
+          <li><a href="coming-soon.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-ctas">
+        <a href="tel:4065418282" class="btn btn-secondary">
+          <i class="fa-solid fa-phone"></i>
+          406-541-8282
+        </a>
+        <a href="#service-area" class="btn btn-primary">
+          <i class="fa-solid fa-location-dot"></i>
+          Visit Us
+        </a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-header">
+      <img src="favicon.svg" alt="Lighthouse Espresso" class="mobile-brand-logo">
+      <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">✕</button>
+    </div>
+    
+    <!-- Grouped Mobile Navigation Links -->
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Our Menu</span>
+        <a href="coming-soon.html">Espresso Bar</a>
+        <a href="coming-soon.html">Cold Brew & Drafts</a>
+        <a href="coming-soon.html">Fresh Pastries</a>
+        <a href="coming-soon.html">Artisan Teas</a>
+      </div>
+
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Shop Coffee</span>
+        <a href="coming-soon.html">Whole Bean Coffee</a>
+        <a href="coming-soon.html">Merchandise & Apparel</a>
+      </div>
+      
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Company</span>
+        <a href="coming-soon.html">Wholesale Partners</a>
+        <a href="coming-soon.html">Locations</a>
+        <a href="coming-soon.html">Our Story</a>
+        <a href="coming-soon.html">Lighthouse Loyalty</a>
+        <a href="coming-soon.html">Contact Us</a>
+      </div>
+
+      <div class="mobile-ctas">
+        <a href="tel:4065418282" class="btn btn-secondary" style="background:var(--charcoal);color:#fff;border:none;"><i class="fa-solid fa-phone"></i> 406-541-8282</a>
+        <a href="#service-area" class="btn btn-copper" onclick="closeNav()">Visit Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-tag">Missoula's Favorite Coffee, Since 2008</span>
+      <h1>Drink Coffee<br>You Can <em>Trust</em></h1>
+      <p class="hero-sub">Expertly crafted espresso, specialty drinks, breakfast burritos, and a welcoming atmosphere. Locally owned and dedicated to your morning routine since 2008.</p>
+      <div class="hero-actions">
+        <a href="#service-area" class="btn btn-primary" style="font-size:1.05rem;padding:.9em 2em">
+          <i class="fa-solid fa-location-dot"></i>
+          Visit Us
+        </a>
+        <a href="coming-soon.html" class="btn btn-outline" style="font-size:1.05rem;padding:.9em 2em;color:#fff;border-color:#fff;">
+          <i class="fa-solid fa-list"></i>
+          View Menu
+        </a>
+      </div>
+      <div class="hero-proof">
+        <a href="https://search.google.com/local/reviews?placeid=ChIJy6-53SI1XFMRikcUUixD7dk" target="_blank" rel="noopener" class="proof-badge" style="text-decoration:none">
+          <div>
+            <div class="stars">★★★★★</div>
+            <strong>4.7 / 5</strong>
+          </div>
+          <div>
+            <span>Based on<br><strong style="color:#fff">1,127 Google Reviews</strong></span>
+          </div>
+        </a>
+        <div class="proof-badge">
+          <strong style="font-size:1.4rem">18+</strong>
+          <span>Years Serving<br>Missoula, MT</span>
+        </div>
+        <div class="proof-badge">
+          <strong>100%</strong>
+          <span>Freshness<br>Guarantee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Embedded Mountain/Lighthouse SVG -->
+  <div class="hero-mountains">
+    <img src="hero-cover.svg" alt="Lighthouse silhouette">
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+  <div class="ql-grid">
+    <a href="coming-soon.html" class="ql-card">
+      <div class="ql-icon">
+        <i class="fa-solid fa-box-open"></i>
+      </div>
+      <h3>Lighthouse<br>Merch & Gifts</h3>
+      <p>Rep your favorite local coffee shop with high-quality hoodies, tees, ceramic mugs, and travel tumblers.</p>
+      <span class="ql-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#gift-cards" class="ql-card">
+      <div class="ql-icon">
+        <i class="fa-solid fa-gift"></i>
+      </div>
+      <h3>Lighthouse<br>Gift Cards</h3>
+      <p>Give the gift of great coffee. Our gift cards are available in any amount and never expire — perfect for any occasion.</p>
+      <span class="ql-link">Get a Gift Card <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="coming-soon.html" class="ql-card">
+      <div class="ql-icon">
+        <i class="fa-solid fa-truck-fast"></i>
+      </div>
+      <h3>Wholesale<br>Partners</h3>
+      <p>Looking to serve Missoula's best coffee at your café, restaurant, or office? Explore our wholesale coffee programs.</p>
+      <span class="ql-link">Become a Partner <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Explore Our Crafted Offerings</h2>
+      <p>From perfectly pulled espresso shots to freshly baked morning pastries, we deliver an unforgettable cafe experience.</p>
+    </div>
+    <div class="services-grid">
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Espresso Bar" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <h3>Espresso Bar</h3>
+          <p>Expertly dialed-in shots of our signature Lighthouse blend for the perfect latte, cappuccino, or straight espresso.</p>
+          <span class="service-learn">See Menu <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Fresh Pastries" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-cookie"></i></div>
+          <h3>Fresh Pastries</h3>
+          <p>Baked fresh every single morning. Enjoy locally-made croissants, scones, muffins, and gluten-free options.</p>
+          <span class="service-learn">See Menu <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Cold Brews" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-snowflake"></i></div>
+          <h3>Cold Brew & Drafts</h3>
+          <p>Our signature cold brew steeped for 18 hours, plus nitro cold brew and craft kombuchas served fresh on tap.</p>
+          <span class="service-learn">See Menu <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Whole Bean Coffee" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Whole Bean Coffee</h3>
+          <p>Take the Lighthouse experience home. We roast our beans in small batches every week to ensure maximum flavor.</p>
+          <span class="service-learn">Shop Beans <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Artisan Teas" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Artisan Teas</h3>
+          <p>Not a coffee drinker? Explore our curated selection of loose-leaf teas, ceremonial matcha, and spicy chai lattes.</p>
+          <span class="service-learn">See Menu <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80" alt="Merchandise" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-shirt"></i></div>
+          <h3>Merchandise</h3>
+          <p>Rep your favorite local coffee shop. High-quality hoodies, tees, ceramic mugs, and travel tumblers.</p>
+          <span class="service-learn">Shop Merch <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Catering services" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Coffee Catering</h3>
+          <p>Airpots of hot coffee, pastry boxes, and even a mobile espresso cart to elevate your next event or office meeting.</p>
+          <span class="service-learn">Book Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a href="coming-soon.html" class="service-card reveal">
+        <div class="service-card-img" style="background:linear-gradient(135deg,#76263B 0%,#4A1523 100%);display:flex;align-items:center;justify-content:center">
+          <i class="fa-solid fa-mug-hot" style="color:rgba(255,255,255,.15); font-size: 80px;"></i>
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Barista Training</h3>
+          <p>Join our team or attend our community workshops to learn the art of dialing in, milk steaming, and latte art.</p>
+          <span class="service-learn">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="img/1.png" alt="Lighthouse Espresso Baristas at work" loading="lazy">
+        <div class="about-badge">
+          <div class="badge-num">18+</div>
+          <div class="badge-txt">Years of<br>Local Trust</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Local Baristas Committed to Your Cup</h2>
+        <p>At Lighthouse Espresso, we believe that great coffee is the foundation of a great community. From your morning commute pick-me-up to long afternoon study sessions, our friendly baristas deliver exceptional drinks with a smile you can count on.</p>
+        <p>Powering up Missoula since 2008, we serve creative and classic coffee drinks, hearty breakfast burritos, sandwiches, and salads. We're right off Sherwood St, a hidden gem that regulars say they wish more people knew about.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-leaf"></i></div>
+            <span>Great Coffee & Tea Selection</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-house-chimney"></i></div>
+            <span>Locally Owned & Operated Since 2008</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-star"></i></div>
+            <span>5-Star Rated on Google</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-mug-hot"></i></div>
+            <span>Handcrafted Quality In Every Cup</span>
+          </div>
+        </div>
+        <div class="about-ctas">
+          <a href="coming-soon.html" class="btn btn-primary">Learn More About Us</a>
+          <a href="https://www.google.com/maps/place/Lighthouse+Espresso/@46.8794726,-114.0243675,16z/data=!4m10!1m2!2m1!1scoffee!3m6!1s0x535dce65c1cb2b59:0x7af45b3dbe4951b6!8m2!3d46.8794546!4d-114.0194966!15sCgZjb2ZmZWVaCCIGY29mZmVlkgELY29mZmVlX3Nob3CaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFzYW1OR1FrcFNNMXByVjJ4RmRGSldUblpqVmtWMFVqSmtiVlpGUlJBQuABAPoBBAgaED8!16s%2Fg%2F1tpprmp9?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fa-solid fa-location-dot"></i>
+            Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEES -->
+<section class="guarantees" id="guarantees">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" style="color:var(--copper)">Risk-Free Roasts</span>
+      <h2 class="section-title white">We Believe Coffee Should Come Risk-Free</h2>
+      <p style="color:rgba(255,255,255,.75)">We stand behind every bag of beans and every pulled shot with guarantees that protect your mornings.</p>
+    </div>
+    <div class="guarantee-grid">
+      <div class="guarantee-card reveal">
+        <div class="guar-top">
+          <div class="guar-ico">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3>Freshness Guarantee</h3>
+        </div>
+        <p>100% peace of mind with our whole bean coffee. We roast in small batches weekly. If you purchase a bag and aren't completely satisfied with the freshness, we will replace it or give you your money back.</p>
+      </div>
+      <div class="guarantee-card reveal">
+        <div class="guar-top">
+          <div class="guar-ico">
+            <i class="fa-solid fa-mug-hot"></i>
+          </div>
+          <h3>Perfect Cup Guarantee</h3>
+        </div>
+        <p>Your drink should be exactly how you want it. If your latte isn't hot enough, or your cold brew isn't quite right, let us know! We will gladly remake your beverage on the spot at absolutely no cost to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">What Makes Lighthouse Different</h2>
+      <p>Since 2008, Missoula's coffee lovers have trusted us to deliver honest quality and lasting morning rituals.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-calendar-check"></i></div>
+        <h3>Serving Missoula Since 2008</h3>
+        <p>Missoula locals have counted on us for dependable service and expertly crafted drinks done right the first time since 2008.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-medal"></i></div>
+        <h3>We Go the Extra Mile, Guaranteed</h3>
+        <p>We never cut corners. Our freshness and quality guarantees give you confidence that your order will be perfect, or we'll make it right.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Ethically Sourced Coffee</h3>
+        <p>From farm to cup, we partner directly with farmers to ensure fair wages and sustainable growing practices for every bean we serve.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-user-check"></i></div>
+        <h3>Expertly Trained Baristas</h3>
+        <p>Fully trained, passionate, and welcoming, our baristas meet the highest standards of coffee preparation so you can feel confident choosing our cafes.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-heart"></i></div>
+        <h3>Community Focused</h3>
+        <p>We believe in giving back. A portion of every bag of our signature Lighthouse Blend is donated to local Missoula community charities.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico"><i class="fa-solid fa-people-roof"></i></div>
+        <h3>A Family-First Local Company</h3>
+        <p>We treat our customers, employees, and community like family, and that commitment has earned Missoula's trust for more than 40 years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS (COUPON CARDS) -->
+<!-- GIFT CARDS -->
+<section class="specials" id="gift-cards">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Give the Gift of Coffee</span>
+      <h2 class="section-title">Lighthouse Espresso Gift Cards</h2>
+      <p>The perfect gift for any coffee lover. Available in any amount, redeemable in-store or at the drive-through.</p>
+    </div>
+
+    <div class="gift-card-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:960px;margin:0 auto;">
+
+      <!-- Gift Card Visual -->
+      <div class="reveal" style="position:relative;">
+        <div style="background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon) 55%,var(--copper) 100%);border-radius:var(--radius-md);padding:2.5rem 2rem;box-shadow:var(--shadow-lg);color:#fff;aspect-ratio:1.586;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+          <!-- decorative circles -->
+          <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)"></div>
+          <div style="position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:rgba(207,104,86,.15)"></div>
+          <div style="position:relative;z-index:1;">
+            <img src="favicon.svg" alt="Lighthouse Espresso" style="height:48px;width:auto;margin-bottom:.5rem;">
+            <div style="font-family:'Rubik',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.03em;">Lighthouse Espresso</div>
+            <div style="font-size:.8rem;opacity:.75;margin-top:.15rem;">Missoula, MT</div>
+          </div>
+          <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div style="font-size:.75rem;opacity:.7;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.08em;">Gift Card</div>
+              <div style="font-family:'Rubik',sans-serif;font-size:2rem;font-weight:800;line-height:1;">Any Amount</div>
+            </div>
+            <i class="fa-solid fa-mug-hot" style="font-size:2.5rem;opacity:.25;"></i>
+          </div>
+        </div>
+        <!-- stacked card shadow -->
+        <div style="position:absolute;bottom:-10px;left:10px;right:10px;height:20px;background:rgba(118,38,59,.2);border-radius:0 0 var(--radius-md) var(--radius-md);filter:blur(8px);z-index:-1;"></div>
+      </div>
+
+      <!-- Gift Card Info -->
+      <div class="reveal">
+        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem;">
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
+            <span>Available in any dollar amount, you choose</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-store"></i></div>
+            <span>Redeemable in-store and at the drive-through</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-infinity"></i></div>
+            <span>Never expires; use it whenever you're ready</span>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon"><i class="fa-solid fa-heart"></i></div>
+            <span>Perfect for birthdays, holidays, or just because</span>
+          </div>
+        </div>
+        <a href="tel:4065418282" class="btn btn-primary" style="font-size:1rem;">
+          <i class="fa-solid fa-phone"></i>
+          Call to Purchase: 406-541-8282
+        </a>
+        <p style="margin-top:1rem;font-size:.82rem;color:var(--charcoal-light);">Gift cards are available for purchase in person at our Sherwood St location, or give us a call and we'll get you sorted.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="testi-header reveal">
+      <div>
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">Hear From Our Happy Customers</h2>
+      </div>
+      <a href="https://search.google.com/local/reviews?placeid=ChIJy6-53SI1XFMRikcUUixD7dk" target="_blank" rel="noopener" class="testi-rating">
+        <div class="stars">★★★★★</div>
+        <div>
+          <strong>4.7 Google Rating</strong><br>
+          <span>Based on 313 reviews</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="testi-slider reveal" id="testi-slider">
+      <div class="testi-track" id="testi-track">
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">K</div>
+                <div><div class="reviewer-name">Kaia Clark</div><div class="reviewer-time">6 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Stopped in on first trip through town. Workers were incredibly helpful and friendly. Drinks were excellent and breakfast burritos were generously portioned and delicious. $23 for breakfast for 2: a delightful surprise overall!</p>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">D</div>
+                <div><div class="reviewer-name">Deidre Coker</div><div class="reviewer-time">6 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">I've been here twice and both times I was super happy with my meal and the price! Got a London fog and a breakfast burrito one visit, then a purple lotus with blackberry and a breakfast sandwich the next, both meals were around $10 which is a huge plus. Staff are super friendly!!</p>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">A</div>
+                <div><div class="reviewer-name">Alex Jung</div><div class="reviewer-time">2 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">One of the most reasonably priced places you'll find in Missoula, hell Montana for that matter! Their breakfast burritos are really large and a great bank for your buck. Also recommend their breakfast sandwiches. Consistently great coffee, I frequently get their cold brew.</p>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">S</div>
+                <div><div class="reviewer-name">Sophia Graham</div><div class="reviewer-time">7 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">10/10 service, coffee and sandwiches (have to build your own which is fine). My first time here as it's a bit hidden off of Sherwood. Just down the road from McDonald's on Broadway... I swear if more people knew about this spot they would turn it into their regular.</p>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">J</div>
+                <div><div class="reviewer-name">Jen S</div><div class="reviewer-time">7 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Stopped on our road trip for a pick me up. Was not disappointed!! Excellent friendly staff, very reasonable pricing, and so tasty! Absolutely worth the short drive off of 90. Thank you!!</p>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer">
+                <div class="reviewer-avatar-placeholder">J</div>
+                <div><div class="reviewer-name">Josh M</div><div class="reviewer-time">6 months ago</div></div>
+              </div>
+              <span class="review-source">Google Review</span>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">This place rocks, great food beyond my expectation, I expected mid but the food here is awesome, way better and a wide variety of drinks. Not too expensive, extremely friendly staff, the best coffee I've had in a while. I go here often. Never had to wait long for my order.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Replaced simple dots with Pill shaped active dots from Nature's Best -->
+    <div class="testi-controls">
+      <div class="testi-dots" id="testi-dots"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOCATE US AREA (LEAFLET MAP) -->
+<section class="service-area-section reveal" id="service-area">
+  <div class="container">
+    <div class="sa-grid">
+      
+      <div class="sa-map-wrap">
+        <div id="serviceMap"></div>
+        <div class="map-overlay"></div>
+      </div>
+
+      <div class="sa-content">
+        <span class="section-label">Locate Us</span>
+        <h2 class="section-title">Visit Our Roastery & Cafe</h2>
+        <p>Drop by our Missoula location for a freshly pulled espresso, a specialty drink, or a hearty breakfast burrito. We're located just off Sherwood St, down the road from McDonald's on Broadway, worth the short drive off I-90!</p>
+        
+        <div style="margin-bottom: 2.5rem; background: #fff; padding: 1.5rem; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);">
+          <h3 style="font-family: 'Rubik', sans-serif; font-size: 1.2rem; color: var(--maroon-dark); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-location-dot" style="color: var(--maroon);"></i> Lighthouse Espresso
+          </h3>
+          <p style="margin: 0; color: var(--charcoal-light); margin-left: 1.7rem;">
+            1925 Sherwood St<br>
+            Missoula, MT 59808<br>
+            (406) 541-8282
+          </p>
+        </div>
+
+        <a href="https://www.google.com/maps/place/Lighthouse+Espresso/@46.8794726,-114.0243675,16z/data=!4m10!1m2!2m1!1scoffee!3m6!1s0x535dce65c1cb2b59:0x7af45b3dbe4951b6!8m2!3d46.8794546!4d-114.0194966!15sCgZjb2ZmZWVaCCIGY29mZmVlkgELY29mZmVlX3Nob3CaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFzYW1OR1FrcFNNMXByVjJ4RmRGSldUblpqVmtWMFVqSmtiVlpGUlJBQuABAPoBBAgaED8!16s%2Fg%2F1tpprmp9?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="sa-btn">
+          <i class="fa-solid fa-map-location-dot" style="margin-right:0.6rem"></i> Open in Google Maps
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text reveal">
+        <h2>Come See Us in Missoula!</h2>
+        <p>We're at 1925 Sherwood St — just off Broadway, worth the short drive off I-90. Great coffee, great food, and friendly faces waiting for you.</p>
+      </div>
+      <div class="cta-actions reveal">
+        <a href="#service-area" class="btn btn-white">
+          <i class="fa-solid fa-location-dot"></i>
+          Visit Us
+        </a>
+        <a href="tel:4065418282" class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.6)">
+          <i class="fa-solid fa-phone"></i>
+          406-541-8282
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="favicon.svg" alt="Lighthouse Espresso Logo" onerror="this.style.display='none'">
+        <p>Missoula's beloved coffee shop and cafe. Locally owned and passionately operated since 2008.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Menu</h4>
+        <ul>
+          <li><a href="coming-soon.html">Espresso Bar</a></li>
+          <li><a href="coming-soon.html">Cold Brew & Drafts</a></li>
+          <li><a href="coming-soon.html">Pour Overs</a></li>
+          <li><a href="coming-soon.html">Fresh Pastries</a></li>
+          <li><a href="coming-soon.html">Artisan Teas</a></li>
+          <li><a href="coming-soon.html">Whole Bean Coffee</a></li>
+          <li><a href="coming-soon.html">Catering</a></li>
+          <li><a href="coming-soon.html">Wholesale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="coming-soon.html">About Us</a></li>
+          <li><a href="coming-soon.html">Lighthouse Loyalty</a></li>
+          <li><a href="coming-soon.html">Gift Cards</a></li>
+          <li><a href="coming-soon.html">Reviews</a></li>
+          <li><a href="coming-soon.html">Careers</a></li>
+          <li><a href="coming-soon.html">Locations</a></li>
+          <li><a href="coming-soon.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:4065418282">406-541-8282</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:info@lighthouseespresso.com">info@lighthouseespresso.com</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>1925 Sherwood St, Missoula, MT 59808</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lighthouse Espresso. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,.4)">Serving Missoula, Lolo, Florence, Hamilton, Stevensville & surrounding areas</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ===================== SCROLL REVEAL =====================
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ===================== MOBILE NAV =====================
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobile-nav');
+const mobileNavClose = document.getElementById('mobile-nav-close');
+
+function openNav() {
+  mobileNav.classList.add('open');
+  burger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeNav() {
+  mobileNav.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+burger.addEventListener('click', openNav);
+mobileNavClose.addEventListener('click', closeNav);
+mobileNav.addEventListener('click', e => { if(e.target === mobileNav) closeNav(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeNav(); });
+
+// ===================== TESTIMONIALS SLIDER =====================
+const track = document.getElementById('testi-track');
+const dotsContainer = document.getElementById('testi-dots');
+const slides = document.querySelectorAll('.testi-slide');
+
+let current = 0;
+let perView = 3;
+let autoplayTimer;
+
+function getPerView() {
+  if(window.innerWidth <= 600) return 1;
+  if(window.innerWidth <= 900) return 2;
+  return 3;
+}
+
+function totalPages() { return Math.ceil(slides.length / perView); }
+
+function buildDots() {
+  dotsContainer.innerHTML = '';
+  for(let i = 0; i < totalPages(); i++) {
+    const dot = document.createElement('button');
+    dot.className = 'testi-dot' + (i === current ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide group ' + (i + 1));
+    dot.addEventListener('click', () => jumpToPage(i));
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function goTo(page) {
+  current = Math.max(0, Math.min(page, totalPages() - 1));
+  const slideWidth = slides[0].offsetWidth + 20; // gap 1.25rem ≈ 20px
+  track.style.transform = 'translateX(-' + (current * perView * slideWidth) + 'px)';
+  dotsContainer.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+// jumpToPage resets the autoplay so a manual pick never gets immediately overridden
+function jumpToPage(page) {
+  goTo(page);
+  resetAutoplay();
+}
+
+function next() { goTo(current + 1 >= totalPages() ? 0 : current + 1); }
+
+function startAutoplay() { autoplayTimer = setInterval(next, 4500); }
+function clearAutoplay() { clearInterval(autoplayTimer); }
+function resetAutoplay() { clearAutoplay(); startAutoplay(); }
+
+function init() {
+  perView = getPerView();
+  current = 0;
+  buildDots();
+  goTo(0);
+}
+
+window.addEventListener('resize', () => {
+  clearAutoplay();
+  init();
+  startAutoplay();
+});
+
+// Swipe support - resets timer on swipe
+let touchStartX = 0;
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(Math.abs(dx) > 50) {
+    dx < 0 ? next() : goTo(current - 1 < 0 ? totalPages() - 1 : current - 1);
+    resetAutoplay();
+  }
+}, {passive:true});
+
+init();
+startAutoplay();
+
+// ===================== LEAFLET MAP INIT =====================
+document.addEventListener('DOMContentLoaded', function() {
+    if(document.getElementById('serviceMap')) {
+        // Initialize Map to single location for HQ
+        const map = L.map('serviceMap', {
+            center: [46.8794726, -114.0243675],
+            zoom: 16,
+            scrollWheelZoom: false,
+            zoomControl: false,
+            dragging: !L.Browser.mobile
+        });
+
+        // Use CartoDB Positron for the light grayscale basemap
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+
+        // Custom teardrop HTML Marker
+        const customIcon = L.divIcon({
+            className: 'bg-transparent',
+            html: '<div class="sa-marker"><i class="fa-solid fa-mug-hot"></i></div>',
+            iconSize: [36, 36],
+            iconAnchor: [18, 36]
+        });
+
+        // Add singular point marker based on coordinates
+        const marker = L.marker([46.8794726, -114.0243675], {icon: customIcon}).addTo(map);
+        marker.bindTooltip("Lighthouse Espresso", {
+            permanent: true,
+            direction: 'bottom',
+            className: 'map-label',
+            offset: [0, 0]
+        });
+    }
+});
+</script>
+</body>
+</html>

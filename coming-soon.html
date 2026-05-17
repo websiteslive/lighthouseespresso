@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== PRIMARY META ===================== -->
+<title>Coming Soon | Lighthouse Espresso</title>
+<meta name="description" content="Lighthouse Espresso's new website is brewing! Visit our cafe in Missoula, MT while we prepare our new online experience.">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ===================== RESET & BASE ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px; scroll-behavior:smooth; height:100%;}
+body{font-family:'Open Sans',sans-serif;color:#240307;background:#fff;line-height:1.6;overflow-x:hidden;min-height:100%;display:flex;flex-direction:column;}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button, input{font-family:inherit;border:none;outline:none;background:none;cursor:pointer;}
+
+/* ===================== VARIABLES ===================== */
+:root{
+  --maroon:#76263B;
+  --maroon-dark:#4A1523;
+  --copper:#CF6856;
+  --copper-dark:#C44D3D;
+  --charcoal:#2C2C2C;
+  --charcoal-light:#444;
+  --off-white:#f4f4f4;
+  --white:#fff;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+  --shadow-md:0 6px 24px rgba(0,0,0,.12);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.18);
+  --radius-sm:8px;
+  --radius-md:16px;
+  --radius-full:50px;
+  --max:1200px;
+  --transition:0.28s cubic-bezier(.4,0,.2,1);
+}
+
+/* ===================== UTILITIES ===================== */
+.container{width:88%;max-width:var(--max);margin:0 auto}
+
+/* ===================== BUTTONS ===================== */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8em 1.7em;border-radius:var(--radius-sm);font-family:'Rubik',sans-serif;font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;transition:background var(--transition),color var(--transition),transform var(--transition),box-shadow var(--transition);cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--maroon);color:#fff}
+.btn-primary:hover{background:var(--maroon-dark);box-shadow:var(--shadow-md)}
+.btn-secondary{background:var(--charcoal);color:#fff}
+.btn-secondary:hover{background:#000;box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--copper);border:2px solid var(--copper)}
+.btn-outline:hover{background:var(--copper);color:var(--maroon-dark)}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-copper:hover{background:var(--copper-dark);box-shadow:var(--shadow-md)}
+.btn-white{background:#fff;color:var(--maroon)}
+.btn-white:hover{background:var(--off-white);box-shadow:var(--shadow-md)}
+.btn i{font-size:1.1em;flex-shrink:0}
+
+/* ===================== HEADER ===================== */
+.site-header{position:sticky;top:0;z-index:9000;background:#fff;box-shadow:0 3px 25px rgba(0,0,0,.1)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.6rem 0}
+.logo-wrap{flex-shrink:0;display:flex;align-items:center;text-decoration:none}
+.brand-logo{height:72px;width:auto;object-fit:contain}
+nav.main-nav > ul{display:flex;align-items:center;gap:.15rem}
+nav.main-nav a{white-space:nowrap;font-family:'Rubik',sans-serif;font-weight:600;font-size:.9rem;color:var(--maroon-dark);padding:.55rem .75rem;border-radius:var(--radius-sm);transition:color var(--transition),background var(--transition)}
+nav.main-nav a:hover{color:var(--copper);background:rgba(118,38,59,.05)}
+.nav-has-dropdown{position:relative}
+.nav-has-dropdown .dropdown{display:block;position:absolute;top:100%;left:0;background:#fff;min-width:200px;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);padding:.5rem 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity var(--transition),transform var(--transition);z-index:200}
+.nav-has-dropdown:hover .dropdown{opacity:1;pointer-events:all;transform:none}
+.dropdown li a{display:block;padding:.5rem 1.1rem;font-size:.88rem;font-weight:600;color:var(--maroon-dark);border-radius:0;transition:background var(--transition),color var(--transition)}
+.dropdown li a:hover{background:var(--off-white);color:var(--copper)}
+.header-ctas{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;border-radius:var(--radius-sm);transition:background var(--transition)}
+.burger:hover{background:var(--off-white)}
+.burger span{display:block;width:26px;height:3px;background:var(--maroon);border-radius:3px;transition:transform .3s,opacity .3s}
+
+/* ===================== MOBILE NAV ===================== */
+.mobile-nav{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav-panel{position:absolute;top:0;right:-100%;width:min(340px,90vw);height:100%;background:var(--maroon-dark);color:#fff;overflow-y:auto;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.mobile-nav.open .mobile-nav-panel{right:0}
+.mobile-nav-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.mobile-brand-logo{height:40px;width:auto}
+.mobile-nav-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;transition:background var(--transition), transform var(--transition);margin:0;}
+.mobile-nav-close:hover{background:var(--copper);transform:scale(1.1)}
+.mobile-nav-links{padding:1rem 1.5rem 2rem;display:flex;flex-direction:column}
+.mobile-nav a{display:block;font-family:'Rubik',sans-serif;font-weight:600;color:rgba(255,255,255,.9);padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1rem;transition:color var(--transition), padding-left var(--transition)}
+.mobile-nav a:hover{color:var(--copper);padding-left:8px}
+.mobile-nav-group{margin-bottom:.5rem}
+.mobile-nav-label{display:block;font-family:'Rubik',sans-serif;font-weight:700;color:var(--copper);padding:1.2rem 0 0.2rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.mobile-nav-group a{padding:.6rem 0 .6rem 1rem;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.mobile-nav .mobile-ctas{margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+.mobile-nav .mobile-ctas .btn{justify-content:center;text-align:center}
+
+/* ===================== COMING SOON LAYOUT ===================== */
+.coming-soon-wrapper{
+  position:relative;
+  flex:1;
+  width:100vw;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:var(--maroon-dark);
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom,rgba(118,38,59,.85) 0%,rgba(74,21,35,.95) 100%),
+    url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  z-index:0;
+}
+
+.content-container{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:0 2rem;
+  max-width:700px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top: -5vh; /* visually center against the mountain baseline */
+}
+
+.hero-logo{
+  height:110px;
+  width:auto;
+  margin-bottom:2rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
+.hero-tag{
+  display:inline-block;
+  background:var(--copper);
+  color:#fff;
+  font-family:'Rubik',sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:.45rem 1.1rem;
+  border-radius:var(--radius-full);
+  margin-bottom:1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.title{
+  font-family:'Rubik',sans-serif;
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:800;
+  color:#fff;
+  line-height:1.1;
+  margin-bottom:1.25rem;
+}
+
+.title em{
+  color:var(--copper);
+  font-style:normal;
+}
+
+.subtitle{
+  color:rgba(255,255,255,.85);
+  font-size:1.15rem;
+  line-height:1.65;
+  margin-bottom:2.5rem;
+  max-width:580px;
+}
+
+/* ===================== LOCATION INFO ===================== */
+.contact-info{
+  display:flex;
+  gap:2rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 2rem;
+}
+
+.info-item{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  color:rgba(255,255,255,.8);
+  font-size:.95rem;
+  font-weight:600;
+  transition: color var(--transition);
+}
+
+.info-item:hover{
+  color:#fff;
+}
+
+.info-item i{
+  color:var(--copper);
+  font-size:1.1rem;
+}
+
+/* ===================== MOUNTAINS ===================== */
+.hero-mountains{
+  position:absolute;
+  bottom:-2px;
+  left:0;
+  right:0;
+  z-index:1;
+  line-height:0;
+  width:100%;
+  pointer-events: none;
+}
+
+.hero-mountains img{
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  object-position:bottom;
+  display:block;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1100px){
+  nav.main-nav,.header-ctas .btn-secondary{display:none}
+  .burger{display:flex}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .about-img-wrap{display:none}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .ql-grid{grid-template-columns:1fr;gap:3.5rem;padding-left:6%;padding-right:6%}
+  .guarantee-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .specials-grid{grid-template-columns:1fr}
+  .gift-card-grid{grid-template-columns:1fr !important}
+  .testi-slide{flex:0 0 calc(50% - .65rem);min-width:calc(50% - .65rem)}
+  .cta-inner{flex-direction:column;text-align:center}
+  .cta-actions{justify-content:center}
+  .sa-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .sa-map-wrap { height: 400px; }
+}
+@media(max-width:600px){
+  .hero-logo{height:60px}
+  .brand-logo{height:50px}
+  .content-container{margin-top:0;padding-top:2rem}
+  .contact-info{
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <div class="header-inner">
+
+      <a class="logo-wrap" href="index.html">
+        <img src="favicon.svg" alt="Lighthouse Espresso Logo" class="brand-logo" loading="eager">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">Our Menu ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Espresso Bar</a></li>
+              <li><a href="coming-soon.html">Cold Brew & Drafts</a></li>
+              <li><a href="coming-soon.html">Pour Overs</a></li>
+              <li><a href="coming-soon.html">Fresh Pastries</a></li>
+              <li><a href="coming-soon.html">Artisan Teas</a></li>
+              <li><a href="coming-soon.html">Seasonal Drinks</a></li>
+            </ul>
+          </li>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">Shop Coffee ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Whole Bean Coffee</a></li>
+              <li><a href="coming-soon.html">Merchandise & Apparel</a></li>
+              <li><a href="coming-soon.html">Brewing Equipment</a></li>
+            </ul>
+          </li>
+          <li><a href="coming-soon.html">Wholesale</a></li>
+          <li><a href="coming-soon.html">Locations</a></li>
+          <li class="nav-has-dropdown">
+            <a href="coming-soon.html">About Us ▾</a>
+            <ul class="dropdown">
+              <li><a href="coming-soon.html">Our Story</a></li>
+              <li><a href="coming-soon.html">Our Roasting Process</a></li>
+              <li><a href="coming-soon.html">Lighthouse Loyalty</a></li>
+              <li><a href="coming-soon.html">Careers</a></li>
+            </ul>
+          </li>
+          <li><a href="coming-soon.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-ctas">
+        <a href="tel:4065418282" class="btn btn-secondary">
+          <i class="fa-solid fa-phone"></i>
+          406-541-8282
+        </a>
+        <a href="#service-area" class="btn btn-primary">
+          <i class="fa-solid fa-location-dot"></i>
+          Visit Us
+        </a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-header">
+      <img src="favicon.svg" alt="Lighthouse Espresso" class="mobile-brand-logo">
+      <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">✕</button>
+    </div>
+    
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Our Menu</span>
+        <a href="coming-soon.html">Espresso Bar</a>
+        <a href="coming-soon.html">Cold Brew & Drafts</a>
+        <a href="coming-soon.html">Fresh Pastries</a>
+        <a href="coming-soon.html">Artisan Teas</a>
+      </div>
+
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Shop Coffee</span>
+        <a href="coming-soon.html">Whole Bean Coffee</a>
+        <a href="coming-soon.html">Merchandise & Apparel</a>
+      </div>
+      
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-label">Company</span>
+        <a href="coming-soon.html">Wholesale Partners</a>
+        <a href="coming-soon.html">Locations</a>
+        <a href="coming-soon.html">Our Story</a>
+        <a href="coming-soon.html">Lighthouse Loyalty</a>
+        <a href="coming-soon.html">Contact Us</a>
+      </div>
+
+       <div class="mobile-ctas">
+        <a href="tel:4065418282" class="btn btn-secondary" style="background:var(--charcoal);color:#fff;border:none;"><i class="fa-solid fa-phone"></i> 406-541-8282</a>
+        <a href="#service-area" class="btn btn-copper" onclick="closeNav()">Visit Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="coming-soon-wrapper">
+  <!-- Background Image with Gradient Overlay -->
+  <div class="hero-bg"></div>
+
+  <!-- Main Content -->
+  <div class="content-container">
+    <img src="favicon.svg" alt="Lighthouse Espresso Logo" class="hero-logo">
+    
+    <span class="hero-tag">Coming Soon</span>
+    
+    <h1 class="title">We're Brewing<br>Something <em>New</em></h1>
+    
+    <p class="subtitle">Our new digital home is currently roasting. In the meantime, stop by our Missoula cafe or explore our menu above.</p>
+    
+    <div class="contact-info">
+      <a href="https://www.google.com/maps/place/Lighthouse+Espresso" target="_blank" class="info-item">
+        <i class="fa-solid fa-location-dot"></i>
+        1925 Sherwood St, Missoula, MT
+      </a>
+      <a href="tel:4065418282" class="info-item">
+        <i class="fa-solid fa-phone"></i>
+        (406) 541-8282
+      </a>
+    </div>
+  </div>
+
+  <!-- Embedded Mountain/Lighthouse SVG -->
+ 
+</div>
+
+<script>
+// ===================== MOBILE NAV =====================
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobile-nav');
+const mobileNavClose = document.getElementById('mobile-nav-close');
+
+function openNav() {
+  mobileNav.classList.add('open');
+  if (burger) burger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeNav() {
+  mobileNav.classList.remove('open');
+  if (burger) burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+if (burger) burger.addEventListener('click', openNav);
+if (mobileNavClose) mobileNavClose.addEventListener('click', closeNav);
+if (mobileNav) mobileNav.addEventListener('click', e => { if(e.target === mobileNav) closeNav(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeNav(); });
+</script>
+
+</body>
+</html>
